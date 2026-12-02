@@ -49,9 +49,6 @@ select:focus{outline:3px solid rgba(124,169,161,.22);border-color:var(--teal)}
 .scale label:has(input:checked){background:var(--navy);color:white;border-color:var(--navy)}
 .scale input{display:block;margin:0 auto 5px;accent-color:var(--teal)}
 .scale-legend{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:8px}
-.disc-item{padding:14px 0;border-bottom:1px solid var(--line)}
-.disc-item:last-child{border-bottom:0}
-.disc-item p{font-weight:600;color:var(--navy);margin-bottom:9px}
 .progress-wrap{height:5px;background:#e5e9e8;border-radius:9px;overflow:hidden;margin:0 0 28px}
 .progress-bar{height:100%;width:0;background:var(--teal);transition:width .25s}
 .step-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:8px}
@@ -67,9 +64,6 @@ select:focus{outline:3px solid rgba(124,169,161,.22);border-color:var(--teal)}
 .notice{background:#f4f6f5;border-left:3px solid var(--teal);padding:13px 16px;border-radius:0 9px 9px 0;color:#536373;font-size:14px}
 .footer-note{font-size:12px;color:var(--muted);text-align:center;margin-top:30px}
 .result-subheading{font-size:15px;font-weight:700;color:var(--navy);margin:18px 0 8px}
-.behavior-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
-.behavior-row:last-child{border-bottom:0}
-.score-pill{background:#edf2f0;border-radius:20px;padding:3px 9px;color:var(--navy);font-size:12px;white-space:nowrap}
 .small-note{font-size:12px;color:var(--muted);margin-top:12px}
 @media(max-width:640px){
  main{margin:25px auto;padding:0 14px 50px}
@@ -125,15 +119,8 @@ select:focus{outline:3px solid rgba(124,169,161,.22);border-color:var(--teal)}
     <h2>Din facilitering</h2>
     <p>Tænk på, hvordan du typisk agerer, når du faciliterer en workshop eller et møde. Tag stilling til hvert udsagn ud fra din egen oplevelse.</p>
    </div>
-   <div id="selfQuestions"></div>
+   <div id="allQuestions"></div>
    <div class="notice" style="margin-top:18px">Vælg det svar, der bedst beskriver din typiske adfærd. Der findes ikke rigtige eller forkerte svar.</div>
-
-   <div class="panel-heading" style="margin-top:28px">
-    <h3>Din personlige tilgang</h3>
-    <p>De følgende udsagn handler om forskellige måder at gå til en faciliteringsopgave på. De bruges til at nuancere dine opmærksomhedspunkter.</p>
-   </div>
-   <div id="discQuestions"></div>
-   <p class="small-note">Spørgsmålene er inspireret af DISC-beskrivelserne fra undervisningen. De udgør ikke en valideret personlighedstest.</p>
    <div class="actions">
     <button class="btn btn-secondary" onclick="goHome()">← Tilbage</button>
     <button class="btn btn-primary" onclick="nextStep(1)">Næste →</button>
@@ -351,14 +338,6 @@ select:focus{outline:3px solid rgba(124,169,161,.22);border-color:var(--teal)}
 
  <div class="panel result-section">
   <div class="panel-heading">
-   <h2>Din nonverbale adfærd</h2>
-   <p>En kort opsummering af dine egne vurderinger inden for de fem områder.</p>
-  </div>
-  <div id="behaviorResults"></div>
- </div>
-
- <div class="panel result-section">
-  <div class="panel-heading">
    <h2>Husk situationen</h2>
    <p>Et par forhold fra din forberedelse, som kan være relevante at have med i overvejelserne.</p>
   </div>
@@ -374,50 +353,67 @@ select:focus{outline:3px solid rgba(124,169,161,.22);border-color:var(--teal)}
 </main>
 
 <script>
-const questions=[
- "Når der bliver stille efter et spørgsmål, siger jeg hurtigt noget igen.",
- "Jeg svarer nogle gange selv på mit eget spørgsmål.",
- "Jeg taler i samme tempo og toneleje det meste af tiden.",
- "Min stemme bliver flad eller hurtig, når jeg er nervøs.",
- "Jeg har ofte en anspændt eller lukket kropsholdning, når jeg faciliterer.",
- "Jeg bruger kun i begrænset omfang mine hænder og arme til at understøtte min formidling.",
- "Jeg ser mest på de samme få personer, når jeg faciliterer.",
- "Jeg har svært ved at fordele min øjenkontakt mellem deltagerne, når jeg stiller spørgsmål.",
- "Jeg bliver ofte stående bag bordet, skærmen eller tavlen.",
- "Jeg er ikke altid opmærksom på, hvordan min placering påvirker deltagernes mulighed for at bidrage."
+/*
+ Spørgsmålene er blandet i én samlet række.
+ type="area" indgår i beregningen af de fem nonverbale områder.
+ type="disc" bruges kun til at nuancere anbefalingerne i baggrunden.
+*/
+const statements=[
+ {id:"q0",type:"area",area:"pause",text:"Når der bliver stille efter et spørgsmål, siger jeg hurtigt noget igen."},
+ {id:"d1",type:"disc",profile:"D",text:"Når jeg faciliterer, tager jeg gerne styringen og hjælper gruppen med at komme videre."},
+ {id:"q2",type:"area",area:"voice",text:"Jeg taler i samme tempo og toneleje det meste af tiden."},
+ {id:"i1",type:"disc",profile:"I",text:"Jeg bruger gerne energi, mimik og gestik til at skabe kontakt med deltagerne."},
+ {id:"q4",type:"area",area:"body",text:"Jeg har ofte en anspændt eller lukket kropsholdning, når jeg faciliterer."},
+ {id:"s1",type:"disc",profile:"S",text:"Jeg prioriterer at lytte og give deltagerne tid til at bidrage."},
+ {id:"q6",type:"area",area:"eye",text:"Jeg ser mest på de samme få personer, når jeg faciliterer."},
+ {id:"c1",type:"disc",profile:"C",text:"Jeg foretrækker at skabe struktur og tydelige rammer for workshoppen."},
+ {id:"q8",type:"area",area:"position",text:"Jeg bliver ofte stående bag bordet, skærmen eller tavlen."},
+ {id:"d2",type:"disc",profile:"D",text:"Jeg kommunikerer direkte og tydeligt, også når der skal træffes beslutninger."},
+ {id:"q1",type:"area",area:"pause",text:"Jeg svarer nogle gange selv på mit eget spørgsmål."},
+ {id:"i2",type:"disc",profile:"I",text:"Jeg trives med dialog og får energi af at involvere andre."},
+ {id:"q3",type:"area",area:"voice",text:"Min stemme bliver flad eller hurtig, når jeg er nervøs."},
+ {id:"s2",type:"disc",profile:"S",text:"Jeg lægger vægt på at skabe tryghed og en rolig stemning i gruppen."},
+ {id:"q5",type:"area",area:"body",text:"Jeg bruger kun i begrænset omfang mine hænder og arme til at understøtte min formidling."},
+ {id:"c2",type:"disc",profile:"C",text:"Jeg lægger vægt på præcision og et grundigt fagligt grundlag."},
+ {id:"q7",type:"area",area:"eye",text:"Jeg har svært ved at fordele min øjenkontakt mellem deltagerne, når jeg stiller spørgsmål."},
+ {id:"d3",type:"disc",profile:"D",text:"Jeg har ofte et højt tempo og fokuserer på fremdrift og resultater."},
+ {id:"q9",type:"area",area:"position",text:"Jeg er ikke altid opmærksom på, hvordan min placering påvirker deltagernes mulighed for at bidrage."},
+ {id:"i3",type:"disc",profile:"I",text:"Jeg bruger gerne en levende og varieret stemmeføring, når jeg faciliterer."},
+ {id:"s3",type:"disc",profile:"S",text:"Jeg foretrækker en rolig og imødekommende tilgang frem for at presse processen frem."},
+ {id:"c3",type:"disc",profile:"C",text:"Jeg er ofte tilbageholdende med at gå videre, før jeg har tilstrækkeligt overblik."}
 ];
 
 const areas=[
  {
-  id:"pause",title:"Brug af pauser",questions:[0,1],
+  id:"pause",title:"Brug af pauser",
   action:"Når du stiller et spørgsmål, så giv deltagerne nogle sekunder til at tænke, før du siger mere. Undgå at besvare dit eget spørgsmål eller udfylde stilheden for hurtigt.",
   low:"Dine svar tyder på, at du generelt giver deltagerne tid til at tænke og reagere.",
   medium:"Dine svar tyder på, at du i nogle situationer giver plads til pauser, mens du i andre hurtigt tager ordet igen.",
   high:"Dine svar tyder på, at du kan have tendens til hurtigt at udfylde stilheden eller besvare dine egne spørgsmål."
  },
  {
-  id:"voice",title:"Variation i stemmeføring",questions:[2,3],
+  id:"voice",title:"Variation i stemmeføring",
   action:"Variér tempo, toneleje og betoning, når du taler. Brug pauser og fremhæv centrale pointer, så din stemme understøtter det, du formidler.",
   low:"Dine svar tyder på, at du generelt varierer dit taletempo og din stemmeføring.",
   medium:"Dine svar tyder på, at du i nogle situationer varierer din stemmeføring, mens du i andre taler i et mere ensartet tempo eller toneleje.",
   high:"Dine svar tyder på, at du kan have tendens til at tale i et ensartet tempo eller opleve, at stemmen bliver hurtig eller flad."
  },
  {
-  id:"body",title:"Kropsholdning og gestik",questions:[4,5],
+  id:"body",title:"Kropsholdning og gestik",
   action:"Stå med en afslappet og åben kropsholdning. Vend kroppen mod gruppen, når du lytter, og brug naturlige håndbevægelser til at understøtte din formidling.",
   low:"Dine svar tyder på, at du generelt er opmærksom på din kropsholdning og bruger gestik til at understøtte din formidling.",
   medium:"Dine svar tyder på, at du i nogle situationer bruger en åben kropsholdning og gestik, mens du i andre kan blive mere tilbageholdende.",
   high:"Dine svar tyder på, at du kan have tendens til en mere lukket eller anspændt kropsholdning og begrænset brug af gestik."
  },
  {
-  id:"eye",title:"Fordeling af øjenkontakt",questions:[6,7],
+  id:"eye",title:"Fordeling af øjenkontakt",
   action:"Fordel din øjenkontakt mellem deltagerne, og lad blikket bevæge sig rundt i rummet, når du stiller spørgsmål. Vær opmærksom på også at inkludere dem, der endnu ikke har bidraget.",
   low:"Dine svar tyder på, at du generelt er opmærksom på at fordele din øjenkontakt mellem deltagerne.",
   medium:"Dine svar tyder på, at du i nogle situationer fordeler din øjenkontakt, mens du i andre primært retter blikket mod enkelte deltagere.",
   high:"Dine svar tyder på, at du kan have tendens til at rette blikket mod de samme få deltagere eller have svært ved at fordele øjenkontakten."
  },
  {
-  id:"position",title:"Brug af rummet",questions:[8,9],
+  id:"position",title:"Brug af rummet",
   action:"Vær opmærksom på, hvor du placerer dig i rummet. Vælg positioner, hvor deltagerne kan se og høre dig, uden at du begrænser deres mulighed for at tale sammen.",
   low:"Dine svar tyder på, at du generelt er opmærksom på din placering og bruger rummet aktivt under faciliteringen.",
   medium:"Dine svar tyder på, at du i nogle situationer bruger rummet aktivt, mens du i andre bliver stående samme sted.",
@@ -425,74 +421,18 @@ const areas=[
  }
 ];
 
-const discQuestions=[
- {
-  id:"D",name:"D – Dominans",
-  items:[
-   "Når jeg faciliterer, tager jeg gerne styringen og hjælper gruppen med at komme videre.",
-   "Jeg kommunikerer direkte og tydeligt, også når der skal træffes beslutninger.",
-   "Jeg har ofte et højt tempo og fokuserer på fremdrift og resultater."
-  ]
- },
- {
-  id:"I",name:"I – Indflydelse",
-  items:[
-   "Jeg bruger gerne energi, mimik og gestik til at skabe kontakt med deltagerne.",
-   "Jeg trives med dialog og får energi af at involvere andre.",
-   "Jeg bruger gerne en levende og varieret stemmeføring, når jeg faciliterer."
-  ]
- },
- {
-  id:"S",name:"S – Stabilitet",
-  items:[
-   "Jeg prioriterer at lytte og give deltagerne tid til at bidrage.",
-   "Jeg lægger vægt på at skabe tryghed og en rolig stemning i gruppen.",
-   "Jeg foretrækker en rolig og imødekommende tilgang frem for at presse processen frem."
-  ]
- },
- {
-  id:"C",name:"C – Kompetence",
-  items:[
-   "Jeg foretrækker at skabe struktur og tydelige rammer for workshoppen.",
-   "Jeg lægger vægt på præcision og et grundigt fagligt grundlag.",
-   "Jeg er ofte tilbageholdende med at gå videre, før jeg har tilstrækkeligt overblik."
-  ]
- }
-];
+const discNames={D:"Dominans",I:"Indflydelse",S:"Stabilitet",C:"Kompetence"};
 
 function renderQuestions(){
- document.getElementById("selfQuestions").innerHTML=questions.map((q,i)=>`
+ document.getElementById("allQuestions").innerHTML=statements.map((item,i)=>`
   <div class="question">
-   <p>${i+1}. ${q}</p>
+   <p>${i+1}. ${item.text}</p>
    <div class="scale">
     ${[1,2,3,4,5].map(n=>`
-     <label><input type="radio" name="q${i}" value="${n}">${n}</label>
+     <label><input type="radio" name="${item.id}" value="${n}">${n}</label>
     `).join("")}
    </div>
    <div class="scale-legend"><span>Passer slet ikke</span><span>Passer helt</span></div>
-  </div>
- `).join("");
-
- let count=0;
- document.getElementById("discQuestions").innerHTML=discQuestions.map(profile=>`
-  <div class="disc-item">
-   <p>${profile.name}</p>
-   ${profile.items.map(item=>{
-    const id="disc"+count++;
-    return `
-     <div class="field">
-      <label for="${id}">${item}</label>
-      <select id="${id}" class="disc-score">
-       <option value="">Vælg svar</option>
-       <option value="1">Passer slet ikke</option>
-       <option value="2">Passer i mindre grad</option>
-       <option value="3">Passer delvist</option>
-       <option value="4">Passer i høj grad</option>
-       <option value="5">Passer helt</option>
-      </select>
-     </div>
-    `;
-   }).join("")}
   </div>
  `).join("");
 }
@@ -517,10 +457,10 @@ function showStep(index){
 
 function nextStep(index){
  if(index===1){
-  const unanswered=questions.findIndex((q,i)=>!document.querySelector(`input[name="q${i}"]:checked`));
-  if(unanswered!==-1){
-   alert("Besvar venligst alle 10 udsagn, før du går videre.");
-   document.querySelector(`input[name="q${unanswered}"]`).scrollIntoView({behavior:"smooth",block:"center"});
+  const unanswered=statements.find(item=>!document.querySelector(`input[name="${item.id}"]:checked`));
+  if(unanswered){
+   alert("Besvar venligst alle udsagn, før du går videre.");
+   document.querySelector(`input[name="${unanswered.id}"]`).scrollIntoView({behavior:"smooth",block:"center"});
    return;
   }
  }
@@ -529,29 +469,31 @@ function nextStep(index){
 
 function val(id){return document.getElementById(id).value}
 
-function answers(){
- return questions.map((q,i)=>Number(document.querySelector(`input[name="q${i}"]:checked`)?.value||0));
+function getResponses(){
+ const responses={};
+ statements.forEach(item=>{
+  responses[item.id]=Number(document.querySelector(`input[name="${item.id}"]:checked`)?.value||0);
+ });
+ return responses;
 }
 
-function areaScore(area,values){
- return area.questions.reduce((sum,i)=>sum+values[i],0)/area.questions.length;
+function getAreaScore(area,responses){
+ const relevant=statements.filter(item=>item.type==="area"&&item.area===area.id);
+ return relevant.reduce((sum,item)=>sum+responses[item.id],0)/relevant.length;
 }
 
-function discScores(){
- let index=0;
- return discQuestions.map(profile=>{
-  const scores=profile.items.map(()=>Number(document.getElementById("disc"+index++).value||0)).filter(x=>x>0);
-  return {...profile,score:scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:0};
+function getDiscScores(responses){
+ return ["D","I","S","C"].map(profile=>{
+  const relevant=statements.filter(item=>item.type==="disc"&&item.profile===profile);
+  const score=relevant.reduce((sum,item)=>sum+responses[item.id],0)/relevant.length;
+  return {id:profile,name:discNames[profile],score};
  });
 }
 
-function dominantDisc(){
- const scores=discScores().filter(x=>x.score>0);
- if(!scores.length)return null;
+function dominantDisc(responses){
+ const scores=getDiscScores(responses);
  const highest=Math.max(...scores.map(x=>x.score));
  const leaders=scores.filter(x=>Math.abs(x.score-highest)<0.001);
- // Kun én tydelig dominerende profil bruges til nuancering.
- // Ved delt højeste score undlades DISC-nuanceringen frem for at gætte.
  return leaders.length===1?leaders[0]:null;
 }
 
@@ -561,8 +503,8 @@ function behaviorText(area,score){
  return area.high;
 }
 
-function discNuance(area){
- const d=dominantDisc();
+function discNuance(area,responses){
+ const d=dominantDisc(responses);
  if(!d)return "";
 
  const text={
@@ -638,42 +580,37 @@ function groupNuance(area){
  return notes;
 }
 
-function getAllScores(values){
- return areas.map(area=>({...area,score:areaScore(area,values)}));
+function getAllScores(responses){
+ return areas.map(area=>({...area,score:getAreaScore(area,responses)}));
 }
 
 /*
  Prioriteringslogik:
- - Områder under 2,5 vises ikke som opmærksomhedspunkter.
+ - Områder under 2,5 vises ikke.
  - De højeste scorer prioriteres.
  - Der vælges som udgangspunkt højst tre områder.
  - Hvis flere områder deler tredjepladsen, vises alle områder med den score.
-   Dermed bliver lige scorer ikke afgjort ud fra rækkefølgen i koden.
 */
 function chooseFocusPoints(scored){
  const eligible=scored.filter(area=>area.score>=2.5);
  if(eligible.length===0)return [];
-
  const sorted=[...eligible].sort((a,b)=>b.score-a.score);
-
  if(sorted.length<=3)return sorted;
-
  const cutoffScore=sorted[2].score;
-
  return sorted.filter(area=>area.score>=cutoffScore);
 }
 
 function showResults(){
- const unanswered=questions.findIndex((q,i)=>!document.querySelector(`input[name="q${i}"]:checked`));
- if(unanswered!==-1){
-  alert("Husk at besvare alle 10 udsagn under Din facilitering.");
+ const unanswered=statements.find(item=>!document.querySelector(`input[name="${item.id}"]:checked`));
+ if(unanswered){
+  alert("Husk at besvare alle udsagn under Din facilitering.");
   showStep(0);
-  document.querySelector(`input[name="q${unanswered}"]`).scrollIntoView({behavior:"smooth",block:"center"});
+  document.querySelector(`input[name="${unanswered.id}"]`).scrollIntoView({behavior:"smooth",block:"center"});
   return;
  }
 
- const values=answers();
- const scored=getAllScores(values);
+ const responses=getResponses();
+ const scored=getAllScores(responses);
  const selected=chooseFocusPoints(scored);
 
  document.getElementById("formArea").classList.add("hidden");
@@ -683,13 +620,13 @@ function showResults(){
   document.getElementById("focusResults").innerHTML=`
    <div class="notice">
     Dine svar viser ikke tydelige områder, hvor du selv oplever udfordringer med din nonverbale kommunikation.
-    Brug eventuelt oversigten nedenfor til at reflektere over, om der er noget, du vil være særligt opmærksom på i den konkrete situation.
+    Brug eventuelt din viden om den konkrete situation til at overveje, om der er noget, du vil være særligt opmærksom på.
    </div>`;
  }else{
   document.getElementById("focusResults").innerHTML=selected.map((area,i)=>{
    const own=behaviorText(area,area.score);
    const context=groupNuance(area);
-   const disc=discNuance(area);
+   const disc=discNuance(area,responses);
    let situation=context.length?context.join(" "):defaultContext(area);
    if(disc)situation+=" "+disc;
 
@@ -714,7 +651,6 @@ function showResults(){
   }
  }
 
- renderBehavior(scored);
  renderContext();
  window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -726,15 +662,6 @@ function defaultContext(area){
  if(purpose)text+=" Formålet er "+purpose.toLowerCase()+".";
  if(group&&!group.includes("ved ikke"))text+=" Deltagerne repræsenterer "+group.toLowerCase()+".";
  return text;
-}
-
-function renderBehavior(scored){
- document.getElementById("behaviorResults").innerHTML=scored.map(area=>`
-  <div class="behavior-row">
-   <span>${area.title}</span>
-   <span class="score-pill">${area.score.toFixed(1).replace(".",",")} / 5</span>
-  </div>
- `).join("");
 }
 
 function renderContext(){
