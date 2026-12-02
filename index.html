@@ -6,12 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Facilitatorens værktøjskasse</title>
 <style>
-:root{--navy:#172b43;--navy-light:#29445f;--cream:#f7f5ef;--white:#fff;--ink:#243447;--muted:#697887;--line:#e2e5e5;--teal:#7ca9a1;--teal-light:#e8f0ed;--shadow:0 12px 35px rgba(23,43,67,.08)}
+:root{
+ --navy:#172b43;--navy-light:#29445f;--cream:#f7f5ef;
+ --white:#fff;--ink:#243447;--muted:#697887;--line:#e2e5e5;
+ --teal:#7ca9a1;--teal-light:#e8f0ed;
+ --shadow:0 12px 35px rgba(23,43,67,.08)
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+button,input,select{font:inherit}
+button{cursor:pointer}
 header{background:var(--navy);color:white;padding:22px 24px}
-.header-inner{max-width:1040px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.header-inner{max-width:1040px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .brand{font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
 .header-note{font-size:13px;color:#cbd5df}
 main{max-width:920px;margin:42px auto;padding:0 22px 70px}
@@ -22,54 +28,63 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.12;color:var(--navy);margin-bott
 h2{font-size:25px;color:var(--navy);margin-bottom:8px;letter-spacing:-.02em}
 h3{font-size:17px;color:var(--navy);margin-bottom:8px}
 .lead{font-size:17px;color:#526273;max-width:720px}
-.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:28px;margin:20px 0;box-shadow:var(--shadow)}
-.panel-heading{margin-bottom:22px}.panel-heading p{color:var(--muted);margin-bottom:0}
-.btn{border:0;border-radius:9px;padding:13px 21px;font-weight:700;transition:.18s ease;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn-primary{background:var(--navy);color:white}.btn-primary:hover{background:var(--navy-light);transform:translateY(-1px)}
-.btn-secondary{background:#edf0f1;color:var(--navy)}.btn-secondary:hover{background:#e2e8e8}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:28px;margin:20px 0;box-shadow:var(--shadow)}
+.panel-heading{margin-bottom:22px}
+.panel-heading p{color:var(--muted);margin-bottom:0}
+.btn{border:0;border-radius:9px;padding:13px 21px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:var(--navy);color:white}
+.btn-primary:hover{background:var(--navy-light)}
+.btn-secondary{background:#edf0f1;color:var(--navy)}
 .actions{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
-.field{margin:20px 0}.field label,.field-label{display:block;font-weight:650;color:var(--navy);margin-bottom:8px}
+.field{margin:20px 0}
+.field label,.field-label{display:block;font-weight:650;color:var(--navy);margin-bottom:8px}
 .field small,.help{display:block;color:var(--muted);font-size:13px;margin-top:5px}
-input[type=text],input[type=number],select,textarea{width:100%;border:1px solid #cfd7dc;border-radius:9px;padding:11px 12px;background:white;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:3px solid rgba(124,169,161,.22);border-color:var(--teal)}
-.question{padding:18px 0;border-bottom:1px solid var(--line)}.question:last-child{border-bottom:0}
+select{width:100%;border:1px solid #cfd7dc;border-radius:9px;padding:11px 12px;background:white;color:var(--ink)}
+select:focus{outline:3px solid rgba(124,169,161,.22);border-color:var(--teal)}
+.question{padding:17px 0;border-bottom:1px solid var(--line)}
+.question:last-child{border-bottom:0}
 .question p{font-weight:600;margin-bottom:13px;color:var(--navy)}
 .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .scale label{text-align:center;border:1px solid var(--line);border-radius:9px;padding:9px 5px;font-size:13px;color:var(--muted);cursor:pointer}
 .scale label:has(input:checked){background:var(--navy);color:white;border-color:var(--navy)}
 .scale input{display:block;margin:0 auto 5px;accent-color:var(--teal)}
 .scale-legend{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:8px}
-.disc-item{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.disc-item:last-child{border-bottom:0}.disc-item label{font-weight:600;color:var(--navy);font-size:14px}.disc-item select{max-width:180px}
+.disc-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.disc-item:last-child{border-bottom:0}
+.disc-item p{font-weight:600;color:var(--navy);margin-bottom:9px}
 .progress-wrap{height:5px;background:#e5e9e8;border-radius:9px;overflow:hidden;margin:0 0 28px}
 .progress-bar{height:100%;width:0;background:var(--teal);transition:width .25s}
 .step-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:8px}
 .hidden{display:none!important}
-.result-card{border:1px solid var(--line);border-radius:13px;padding:20px;margin:13px 0;background:#fff}
+.result-card{border:1px solid var(--line);border-radius:13px;padding:19px;margin:12px 0;background:white}
 .result-card h3{display:flex;align-items:center;gap:9px}
 .result-number{display:inline-flex;width:27px;height:27px;border-radius:50%;background:var(--teal-light);color:var(--navy);align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
 .result-label{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#527c73;font-weight:750;margin-bottom:8px}
-.result-card p{margin-bottom:9px}.result-card p:last-child{margin-bottom:0}
+.result-card p{margin-bottom:9px}
+.result-card p:last-child{margin-bottom:0}
 .result-card .why{color:var(--muted);font-size:14px}
-.profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.profile-box{background:#f6f8f7;border-radius:11px;padding:15px}
-.profile-box strong{display:block;color:var(--navy);font-size:14px}
-.profile-box span{font-size:13px;color:var(--muted)}
-.profile-bar{height:6px;background:#e1e8e5;border-radius:10px;overflow:hidden;margin-top:10px}
-.profile-bar span{display:block;height:100%;background:var(--teal);border-radius:10px}
-.result-section{margin:30px 0}
-.notice{background:#f4f6f5;border-left:3px solid var(--teal);padding:14px 17px;border-radius:0 9px 9px 0;color:#536373;font-size:14px}
-.footer-note{font-size:12px;color:var(--muted);text-align:center;margin-top:35px}
-.result-subheading{font-size:15px;font-weight:700;color:var(--navy);margin:22px 0 10px}
+.result-section{margin:24px 0}
+.notice{background:#f4f6f5;border-left:3px solid var(--teal);padding:13px 16px;border-radius:0 9px 9px 0;color:#536373;font-size:14px}
+.footer-note{font-size:12px;color:var(--muted);text-align:center;margin-top:30px}
+.result-subheading{font-size:15px;font-weight:700;color:var(--navy);margin:18px 0 8px}
+.behavior-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.behavior-row:last-child{border-bottom:0}
+.score-pill{background:#edf2f0;border-radius:20px;padding:3px 9px;color:var(--navy);font-size:12px;white-space:nowrap}
+.small-note{font-size:12px;color:var(--muted);margin-top:12px}
 @media(max-width:640px){
- main{margin:25px auto;padding:0 14px 50px}.panel{padding:20px 16px}
- .profile-grid{grid-template-columns:1fr}.disc-item{grid-template-columns:1fr}
- .disc-item select{max-width:none}.header-note{display:none}
- .scale{gap:4px}.scale label{font-size:12px;padding:8px 2px}
+ main{margin:25px auto;padding:0 14px 50px}
+ .panel{padding:20px 16px}
+ .header-note{display:none}
+ .scale{gap:4px}
+ .scale label{font-size:12px;padding:8px 2px}
 }
 @media print{
- header,.actions,.progress-wrap{display:none!important}body{background:white}
- main{max-width:100%;margin:0;padding:0}.panel{box-shadow:none;break-inside:avoid}
+ header,.actions,.progress-wrap{display:none!important}
+ body{background:white}
+ main{max-width:100%;margin:0;padding:0}
+ .panel{box-shadow:none;break-inside:avoid;padding:16px;margin:12px 0}
+ .result-card{break-inside:avoid;padding:13px}
+ h1{font-size:30px}
 }
 </style>
 </head>
@@ -93,7 +108,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(124,169,161,.22);
    <h2>Din forberedelse</h2>
    <p>Gennemgå spørgsmålene, og få inspiration til, hvordan du kan tilpasse din nonverbale kommunikation til den konkrete situation.</p>
   </div>
-  <div class="actions"><span></span><button class="btn btn-primary" onclick="startTool()">Begynd forberedelsen →</button></div>
+  <div class="actions">
+   <span></span>
+   <button class="btn btn-primary" onclick="startTool()">Begynd forberedelsen →</button>
+  </div>
  </div>
 </section>
 
@@ -108,12 +126,14 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(124,169,161,.22);
     <p>Tænk på, hvordan du typisk agerer, når du faciliterer en workshop eller et møde. Tag stilling til hvert udsagn ud fra din egen oplevelse.</p>
    </div>
    <div id="selfQuestions"></div>
-   <div class="notice" style="margin-top:20px">Vælg det svar, der bedst beskriver din typiske adfærd. Der findes ikke rigtige eller forkerte svar.</div>
+   <div class="notice" style="margin-top:18px">Vælg det svar, der bedst beskriver din typiske adfærd. Der findes ikke rigtige eller forkerte svar.</div>
+
    <div class="panel-heading" style="margin-top:28px">
     <h3>Din personlige tilgang</h3>
-    <p>De følgende udsagn handler om forskellige måder at gå til en faciliteringsopgave på. Vælg det svar, der passer bedst på dig.</p>
+    <p>De følgende udsagn handler om forskellige måder at gå til en faciliteringsopgave på. De bruges til at nuancere dine opmærksomhedspunkter.</p>
    </div>
    <div id="discQuestions"></div>
+   <p class="small-note">Spørgsmålene er inspireret af DISC-beskrivelserne fra undervisningen. De udgør ikke en valideret personlighedstest.</p>
    <div class="actions">
     <button class="btn btn-secondary" onclick="goHome()">← Tilbage</button>
     <button class="btn btn-primary" onclick="nextStep(1)">Næste →</button>
@@ -132,49 +152,68 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(124,169,161,.22);
     <label for="groupType">Hvilke arbejdsområder repræsenterer deltagerne?</label>
     <select id="groupType">
      <option value="">Vælg det, der passer bedst</option>
-     <option>Sundhed og pleje</option><option>Salg og marketing</option>
-     <option>Produktion og drift</option><option>IT og udvikling</option>
-     <option>Økonomi og administration</option><option>Tværgående ledelse/flere afdelinger</option>
-     <option>Andet/blandet gruppe</option><option>Jeg kender ikke deltagergruppen på forhånd</option>
+     <option>Sundhed og pleje</option>
+     <option>Salg og marketing</option>
+     <option>Produktion og drift</option>
+     <option>IT og udvikling</option>
+     <option>Økonomi og administration</option>
+     <option>Tværgående ledelse/flere afdelinger</option>
+     <option>Andet/blandet gruppe</option>
+     <option>Jeg kender ikke deltagergruppen på forhånd</option>
     </select>
    </div>
    <div class="field">
     <label for="groupSize">Hvor mange deltagere forventer du?</label>
     <select id="groupSize">
-     <option value="">Vælg antal</option><option>2–5 deltagere</option><option>6–10 deltagere</option>
-     <option>11–20 deltagere</option><option>21–30 deltagere</option>
-     <option>Flere end 30 deltagere</option><option>Det ved jeg ikke endnu</option>
+     <option value="">Vælg antal</option>
+     <option>2–7 deltagere</option>
+     <option>8–20 deltagere</option>
+     <option>21–30 deltagere</option>
+     <option>Flere end 30 deltagere</option>
+     <option>Det ved jeg ikke endnu</option>
     </select>
    </div>
    <div class="field">
     <label for="knowEachOther">Kender deltagerne hinanden i forvejen?</label>
     <select id="knowEachOther">
-     <option value="">Vælg svar</option><option>Ja, de arbejder tæt sammen</option>
-     <option>De kender nogle af hinanden</option><option>Nej, de kommer fra forskellige sammenhænge</option>
+     <option value="">Vælg svar</option>
+     <option>Ja, de arbejder tæt sammen</option>
+     <option>De kender nogle af hinanden</option>
+     <option>Nej, de kommer fra forskellige sammenhænge</option>
      <option>Det ved jeg ikke</option>
     </select>
    </div>
    <div class="field">
     <label for="workshopExperience">Hvor meget erfaring har deltagerne med workshops?</label>
     <select id="workshopExperience">
-     <option value="">Vælg svar</option><option>Meget erfaring</option><option>En vis erfaring</option>
-     <option>Begrænset erfaring</option><option>Meget forskellig erfaring</option><option>Det ved jeg ikke</option>
+     <option value="">Vælg svar</option>
+     <option>Meget erfaring</option>
+     <option>En vis erfaring</option>
+     <option>Begrænset erfaring</option>
+     <option>Meget forskellig erfaring</option>
+     <option>Det ved jeg ikke</option>
     </select>
    </div>
    <div class="field">
     <label for="changeKnowledge">Hvor meget ved deltagerne om emnet eller den forandring, workshoppen handler om?</label>
     <select id="changeKnowledge">
-     <option value="">Vælg svar</option><option>De har et godt forhåndskendskab</option>
-     <option>De har lidt forhåndskendskab</option><option>De skal introduceres til emnet</option>
-     <option>Der er stor forskel på deres viden</option><option>Det ved jeg ikke</option>
+     <option value="">Vælg svar</option>
+     <option>De har et godt forhåndskendskab</option>
+     <option>De har lidt forhåndskendskab</option>
+     <option>De skal introduceres til emnet</option>
+     <option>Der er stor forskel på deres viden</option>
+     <option>Det ved jeg ikke</option>
     </select>
    </div>
    <div class="field">
     <label for="expectations">Hvad forventer deltagerne af workshoppen?</label>
     <select id="expectations">
-     <option value="">Vælg svar</option><option>At få information og viden</option>
-     <option>At bidrage med idéer og perspektiver</option><option>At løse en konkret opgave sammen</option>
-     <option>At træffe beslutninger</option><option>Det er uklart eller ukendt</option>
+     <option value="">Vælg svar</option>
+     <option>At få information og viden</option>
+     <option>At bidrage med idéer og perspektiver</option>
+     <option>At løse en konkret opgave sammen</option>
+     <option>At træffe beslutninger</option>
+     <option>Det er uklart eller ukendt</option>
     </select>
    </div>
    <div class="actions">
@@ -199,7 +238,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(124,169,161,.22);
      <option>Virksomhedens konference- eller kursusfaciliteter</option>
      <option>Eksternt konferencecenter eller kursussted</option>
      <option>Større fælleslokale (fx kantine eller auditorium)</option>
-     <option>Andet</option><option>Det er endnu ikke besluttet</option>
+     <option>Andet</option>
+     <option>Det er endnu ikke besluttet</option>
     </select>
    </div>
    <div class="field">
@@ -252,26 +292,38 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(124,169,161,.22);
    <div class="field">
     <label for="meetingType">Hvilken type workshop eller møde skal du facilitere?</label>
     <select id="meetingType">
-     <option value="">Vælg type</option><option>Idéudvikling</option><option>Problemløsning</option>
-     <option>Beslutningsmøde</option><option>Informationsdeling</option>
-     <option>Planlægning og koordinering</option><option>Dialog og fælles refleksion</option><option>Andet</option>
+     <option value="">Vælg type</option>
+     <option>Idéudvikling</option>
+     <option>Problemløsning</option>
+     <option>Beslutningsmøde</option>
+     <option>Informationsdeling</option>
+     <option>Planlægning og koordinering</option>
+     <option>Dialog og fælles refleksion</option>
+     <option>Andet</option>
     </select>
    </div>
    <div class="field">
     <label for="purpose">Hvad er det vigtigste formål?</label>
     <select id="purpose">
-     <option value="">Vælg formål</option><option>At skabe fælles forståelse</option>
-     <option>At få flere perspektiver frem</option><option>At udvikle idéer og muligheder</option>
-     <option>At identificere udfordringer</option><option>At nå frem til en beslutning</option>
+     <option value="">Vælg formål</option>
+     <option>At skabe fælles forståelse</option>
+     <option>At få flere perspektiver frem</option>
+     <option>At udvikle idéer og muligheder</option>
+     <option>At identificere udfordringer</option>
+     <option>At nå frem til en beslutning</option>
      <option>At skabe en konkret plan eller handling</option>
     </select>
    </div>
    <div class="field">
     <label for="duration">Hvor lang tid varer workshoppen eller mødet?</label>
     <select id="duration">
-     <option value="">Vælg varighed</option><option>Under 1 time</option><option>1–2 timer</option>
-     <option>2–4 timer</option><option>En halv dag</option>
-     <option>En hel dag eller længere</option><option>Det er ikke fastlagt endnu</option>
+     <option value="">Vælg varighed</option>
+     <option>Under 1 time</option>
+     <option>1–2 timer</option>
+     <option>2–4 timer</option>
+     <option>En halv dag</option>
+     <option>En hel dag eller længere</option>
+     <option>Det er ikke fastlagt endnu</option>
     </select>
    </div>
    <div class="actions">
@@ -292,30 +344,24 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(124,169,161,.22);
  <div class="panel">
   <div class="panel-heading">
    <h2>Dine opmærksomhedspunkter</h2>
-   <p>Anbefalingerne tager udgangspunkt i dine svar og den situation, du skal facilitere i. De er tænkt som konkrete påmindelser – ikke som faste regler for god facilitering.</p>
+   <p>Anbefalingerne kobler dine egne svar med den deltagergruppe og situation, du skal facilitere i.</p>
   </div>
   <div id="focusResults"></div>
  </div>
 
  <div class="panel result-section">
   <div class="panel-heading">
-   <h2>Din adfærd</h2>
-   <p>Her får du en samlet opsummering af dine egne vurderinger af din nonverbale kommunikation og din personlige tilgang til facilitering.</p>
+   <h2>Din nonverbale adfærd</h2>
+   <p>En kort opsummering af dine egne vurderinger inden for de fem områder.</p>
   </div>
-  <div id="behaviorSummary"></div>
-  <div class="result-subheading">Din nonverbale adfærd</div>
   <div id="behaviorResults"></div>
-  <div class="result-subheading">Din DISC-profil</div>
-  <div id="discResults" class="profile-grid"></div>
-  <p class="help" style="margin-top:15px">DISC-profilen er en forenklet refleksionsramme inspireret af DISC. Den er ikke en valideret personlighedstest og skal ikke forstås som en fast kategorisering af dig som facilitator.</p>
  </div>
 
  <div class="panel result-section">
   <div class="panel-heading">
-   <h2>Deltagergruppen og situationen</h2>
-   <p>Brug dine oplysninger om deltagerne og de fysiske rammer til at overveje, hvordan du kan tilpasse din facilitering.</p>
+   <h2>Husk situationen</h2>
+   <p>Et par forhold fra din forberedelse, som kan være relevante at have med i overvejelserne.</p>
   </div>
-  <div id="groupResults"></div>
   <div id="contextResults"></div>
  </div>
 
@@ -341,68 +387,134 @@ const questions=[
  "Jeg er ikke altid opmærksom på, hvordan min placering påvirker deltagernes mulighed for at bidrage."
 ];
 
-const focusAreas=[
- {id:"pause",title:"Hold pausen",questions:[0,1],
-  action:"Når du stiller et spørgsmål, så giv deltagerne 3–5 sekunder til at tænke, før du siger mere. Undgå at besvare dit eget spørgsmål eller udfylde stilheden for hurtigt.",
-  why:"En kort pause giver deltagerne tid til at formulere deres tanker og mulighed for at komme på banen."},
- {id:"voice",title:"Variér din stemme",questions:[2,3],
+const areas=[
+ {
+  id:"pause",title:"Brug af pauser",questions:[0,1],
+  action:"Når du stiller et spørgsmål, så giv deltagerne nogle sekunder til at tænke, før du siger mere. Undgå at besvare dit eget spørgsmål eller udfylde stilheden for hurtigt.",
+  low:"Dine svar tyder på, at du generelt giver deltagerne tid til at tænke og reagere.",
+  medium:"Dine svar tyder på, at du i nogle situationer giver plads til pauser, mens du i andre hurtigt tager ordet igen.",
+  high:"Dine svar tyder på, at du kan have tendens til hurtigt at udfylde stilheden eller besvare dine egne spørgsmål."
+ },
+ {
+  id:"voice",title:"Variation i stemmeføring",questions:[2,3],
   action:"Variér tempo, toneleje og betoning, når du taler. Brug pauser og fremhæv centrale pointer, så din stemme understøtter det, du formidler.",
-  why:"Stemmeføring, tempo og pauser er en del af den måde, du fremfører dit budskab på. Overvej, hvordan variation kan understøtte formålet med de enkelte dele af workshoppen."},
- {id:"body",title:"Brug kroppen aktivt",questions:[4,5],
-  action:"Stå med en afslappet og åben kropsholdning. Vend kroppen mod gruppen, når du lytter, og brug naturlige håndbevægelser til at understøtte din formidling. Vær opmærksom på, hvordan du reagerer kropsligt, når deltagere bidrager eller udfordrer processen.",
-  why:"Kropsholdning, gestik og mimik indgår i din samlede fremførelse og kan være med til at understøtte din kontakt med gruppen."},
- {id:"eye",title:"Fordel din øjenkontakt",questions:[6,7],
-  action:"Fordel din øjenkontakt mellem deltagerne, og lad blikket bevæge sig rundt i rummet, når du stiller spørgsmål. Vær opmærksom på også at inkludere de deltagere, der endnu ikke har bidraget.",
-  why:"Vær opmærksom på, hvem du retter blikket mod, både når du taler, lytter og inviterer andre til at tage ordet. Øjenkontakt kan indgå som en del af samspillet mellem facilitator og deltagere."},
- {id:"position",title:"Brug rummet bevidst",questions:[8,9],
-  action:"Vær opmærksom på, hvor du placerer dig i rummet. Undgå at blive stående bag bordet eller skærmen gennem hele workshoppen. Vælg positioner, hvor deltagerne kan se og høre dig, uden at du begrænser deres mulighed for at tale sammen.",
-  why:"Din placering og bevægelse i rummet er en del af din fremførelse. Overvej, hvordan din position påvirker deltagernes mulighed for at se dig, orientere sig og bidrage."}
+  low:"Dine svar tyder på, at du generelt varierer dit taletempo og din stemmeføring.",
+  medium:"Dine svar tyder på, at du i nogle situationer varierer din stemmeføring, mens du i andre taler i et mere ensartet tempo eller toneleje.",
+  high:"Dine svar tyder på, at du kan have tendens til at tale i et ensartet tempo eller opleve, at stemmen bliver hurtig eller flad."
+ },
+ {
+  id:"body",title:"Kropsholdning og gestik",questions:[4,5],
+  action:"Stå med en afslappet og åben kropsholdning. Vend kroppen mod gruppen, når du lytter, og brug naturlige håndbevægelser til at understøtte din formidling.",
+  low:"Dine svar tyder på, at du generelt er opmærksom på din kropsholdning og bruger gestik til at understøtte din formidling.",
+  medium:"Dine svar tyder på, at du i nogle situationer bruger en åben kropsholdning og gestik, mens du i andre kan blive mere tilbageholdende.",
+  high:"Dine svar tyder på, at du kan have tendens til en mere lukket eller anspændt kropsholdning og begrænset brug af gestik."
+ },
+ {
+  id:"eye",title:"Fordeling af øjenkontakt",questions:[6,7],
+  action:"Fordel din øjenkontakt mellem deltagerne, og lad blikket bevæge sig rundt i rummet, når du stiller spørgsmål. Vær opmærksom på også at inkludere dem, der endnu ikke har bidraget.",
+  low:"Dine svar tyder på, at du generelt er opmærksom på at fordele din øjenkontakt mellem deltagerne.",
+  medium:"Dine svar tyder på, at du i nogle situationer fordeler din øjenkontakt, mens du i andre primært retter blikket mod enkelte deltagere.",
+  high:"Dine svar tyder på, at du kan have tendens til at rette blikket mod de samme få deltagere eller have svært ved at fordele øjenkontakten."
+ },
+ {
+  id:"position",title:"Brug af rummet",questions:[8,9],
+  action:"Vær opmærksom på, hvor du placerer dig i rummet. Vælg positioner, hvor deltagerne kan se og høre dig, uden at du begrænser deres mulighed for at tale sammen.",
+  low:"Dine svar tyder på, at du generelt er opmærksom på din placering og bruger rummet aktivt under faciliteringen.",
+  medium:"Dine svar tyder på, at du i nogle situationer bruger rummet aktivt, mens du i andre bliver stående samme sted.",
+  high:"Dine svar tyder på, at du kan have tendens til at blive stående samme sted eller bag bordet, skærmen eller tavlen gennem faciliteringen."
+ }
 ];
 
-const discItems=[
- {id:"D",name:"Handlekraft og fremdrift",desc:"Jeg tager gerne initiativ og hjælper gruppen med at komme videre.",profile:"Du lægger vægt på initiativ, retning og fremdrift."},
- {id:"I",name:"Dialog og involvering",desc:"Jeg lægger vægt på energi, dialog og at få flere perspektiver frem.",profile:"Du lægger vægt på dialog, energi og involvering."},
- {id:"S",name:"Stabilitet og samarbejde",desc:"Jeg prioriterer tryghed, samarbejde og plads til forskellige behov.",profile:"Du lægger vægt på samarbejde, kontinuitet og tryghed."},
- {id:"C",name:"Analyse og grundighed",desc:"Jeg foretrækker at skabe overblik og arbejde systematisk med indholdet.",profile:"Du lægger vægt på overblik, præcision og systematik."}
+const discQuestions=[
+ {
+  id:"D",name:"D – Dominans",
+  items:[
+   "Når jeg faciliterer, tager jeg gerne styringen og hjælper gruppen med at komme videre.",
+   "Jeg kommunikerer direkte og tydeligt, også når der skal træffes beslutninger.",
+   "Jeg har ofte et højt tempo og fokuserer på fremdrift og resultater."
+  ]
+ },
+ {
+  id:"I",name:"I – Indflydelse",
+  items:[
+   "Jeg bruger gerne energi, mimik og gestik til at skabe kontakt med deltagerne.",
+   "Jeg trives med dialog og får energi af at involvere andre.",
+   "Jeg bruger gerne en levende og varieret stemmeføring, når jeg faciliterer."
+  ]
+ },
+ {
+  id:"S",name:"S – Stabilitet",
+  items:[
+   "Jeg prioriterer at lytte og give deltagerne tid til at bidrage.",
+   "Jeg lægger vægt på at skabe tryghed og en rolig stemning i gruppen.",
+   "Jeg foretrækker en rolig og imødekommende tilgang frem for at presse processen frem."
+  ]
+ },
+ {
+  id:"C",name:"C – Kompetence",
+  items:[
+   "Jeg foretrækker at skabe struktur og tydelige rammer for workshoppen.",
+   "Jeg lægger vægt på præcision og et grundigt fagligt grundlag.",
+   "Jeg er ofte tilbageholdende med at gå videre, før jeg har tilstrækkeligt overblik."
+  ]
+ }
 ];
 
 function renderQuestions(){
  document.getElementById("selfQuestions").innerHTML=questions.map((q,i)=>`
-  <div class="question"><p>${i+1}. ${q}</p>
-   <div class="scale">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="q${i}" value="${n}">${n}</label>`).join("")}</div>
+  <div class="question">
+   <p>${i+1}. ${q}</p>
+   <div class="scale">
+    ${[1,2,3,4,5].map(n=>`
+     <label><input type="radio" name="q${i}" value="${n}">${n}</label>
+    `).join("")}
+   </div>
    <div class="scale-legend"><span>Passer slet ikke</span><span>Passer helt</span></div>
-  </div>`).join("");
+  </div>
+ `).join("");
 
- document.getElementById("discQuestions").innerHTML=discItems.map(item=>`
+ let count=0;
+ document.getElementById("discQuestions").innerHTML=discQuestions.map(profile=>`
   <div class="disc-item">
-   <div><label for="disc${item.id}">${item.desc}</label></div>
-   <select id="disc${item.id}">
-    <option value="">Vælg styrke</option>
-    <option value="1">Passer slet ikke</option>
-    <option value="2">Passer i mindre grad</option>
-    <option value="3">Passer delvist</option>
-    <option value="4">Passer i høj grad</option>
-    <option value="5">Passer helt</option>
-   </select>
-  </div>`).join("");
+   <p>${profile.name}</p>
+   ${profile.items.map(item=>{
+    const id="disc"+count++;
+    return `
+     <div class="field">
+      <label for="${id}">${item}</label>
+      <select id="${id}" class="disc-score">
+       <option value="">Vælg svar</option>
+       <option value="1">Passer slet ikke</option>
+       <option value="2">Passer i mindre grad</option>
+       <option value="3">Passer delvist</option>
+       <option value="4">Passer i høj grad</option>
+       <option value="5">Passer helt</option>
+      </select>
+     </div>
+    `;
+   }).join("")}
+  </div>
+ `).join("");
 }
 
 function startTool(){
  document.getElementById("welcome").classList.add("hidden");
  document.getElementById("formArea").classList.remove("hidden");
  showStep(0);
- window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function goHome(){
  document.getElementById("formArea").classList.add("hidden");
  document.getElementById("welcome").classList.remove("hidden");
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function showStep(index){
  document.querySelectorAll(".step").forEach((el,i)=>el.classList.toggle("hidden",i!==index));
  document.getElementById("progress").style.width=((index+1)/4*100)+"%";
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function nextStep(index){
  if(index===1){
   const unanswered=questions.findIndex((q,i)=>!document.querySelector(`input[name="q${i}"]:checked`));
@@ -414,89 +526,141 @@ function nextStep(index){
  }
  showStep(index);
 }
+
 function val(id){return document.getElementById(id).value}
-function selectedAnswers(){
+
+function answers(){
  return questions.map((q,i)=>Number(document.querySelector(`input[name="q${i}"]:checked`)?.value||0));
 }
-function getDiscScores(){
- return discItems.map(item=>({...item,score:Number(val("disc"+item.id)||0)}));
-}
-function getDominantDisc(){
- const scores=getDiscScores().filter(x=>x.score>0);
- return scores.length?scores.sort((a,b)=>b.score-a.score)[0]:null;
+
+function areaScore(area,values){
+ return area.questions.reduce((sum,i)=>sum+values[i],0)/area.questions.length;
 }
 
-function getDiscAreaNuance(area){
- const dominant=getDominantDisc();
- if(!dominant)return "";
- const map={
+function discScores(){
+ let index=0;
+ return discQuestions.map(profile=>{
+  const scores=profile.items.map(()=>Number(document.getElementById("disc"+index++).value||0)).filter(x=>x>0);
+  return {...profile,score:scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:0};
+ });
+}
+
+function dominantDisc(){
+ const scores=discScores().filter(x=>x.score>0);
+ if(!scores.length)return null;
+ const highest=Math.max(...scores.map(x=>x.score));
+ const leaders=scores.filter(x=>Math.abs(x.score-highest)<0.001);
+ // Kun én tydelig dominerende profil bruges til nuancering.
+ // Ved delt højeste score undlades DISC-nuanceringen frem for at gætte.
+ return leaders.length===1?leaders[0]:null;
+}
+
+function behaviorText(area,score){
+ if(score<2.5)return area.low;
+ if(score<3.5)return area.medium;
+ return area.high;
+}
+
+function discNuance(area){
+ const d=dominantDisc();
+ if(!d)return "";
+
+ const text={
   D:{
-   pause:"Hvis du har en handlekraftig tilgang, kan du være særligt opmærksom på ikke at gå for hurtigt videre, når gruppen har brug for tænketid.",
-   voice:"Din vægt på fremdrift kan gøre det relevant at være opmærksom på tempoet, så formidlingen ikke bliver hurtigere, end deltagerne kan følge med til.",
+   pause:"Din handlekraftige tilgang kan gøre det ekstra relevant at give plads til tænketid, før du fører gruppen videre.",
+   voice:"Dit fokus på fremdrift kan gøre det relevant at være opmærksom på tempoet, så deltagerne kan følge med.",
    body:"Overvej, hvordan du kombinerer en tydelig og retningsskabende fremtoning med en åben kropsholdning.",
    eye:"Vær opmærksom på, om dit blik primært følger de deltagere, der hurtigt tager ordet.",
    position:"Overvej, om din placering signalerer retning uden at begrænse deltagernes mulighed for at bidrage."
   },
   I:{
    pause:"Når dialog og energi fylder i din tilgang, kan det være relevant bevidst at give plads til stilhed og eftertanke.",
-   voice:"Din vægt på energi og dialog kan understøttes af variation i stemmen. Vær samtidig opmærksom på at tilpasse tempoet til situationen.",
-   body:"Brug din kontakt med gruppen aktivt, og vær opmærksom på, om din mimik og gestik understøtter deltagernes bidrag.",
+   voice:"Din energi og dialogorientering kan understøttes af variation i stemmen. Vær samtidig opmærksom på tempoet.",
+   body:"Din kontaktorienterede tilgang kan understøttes af en åben kropsholdning og opmærksom lytning.",
    eye:"Overvej, om din øjenkontakt bliver fordelt mellem hele gruppen og ikke kun dem, du allerede har god kontakt med.",
    position:"Overvej, hvordan du bruger bevægelse i rummet til at skabe kontakt uden at forstyrre deltagernes arbejde."
   },
   S:{
    pause:"Din vægt på samarbejde og stabilitet kan understøttes af pauser, der giver deltagerne tid til at tænke og reagere.",
-   voice:"En rolig stemmeføring kan være en styrke. Overvej også at variere betoning og tempo, når centrale pointer skal fremhæves.",
+   voice:"En rolig stemmeføring kan være en styrke. Overvej også at variere betoning, når centrale pointer skal fremhæves.",
    body:"En afslappet og åben kropsholdning kan understøtte din samarbejdende tilgang.",
    eye:"Vær opmærksom på at fordele blikket, også til deltagere der endnu ikke selv har taget initiativ til at bidrage.",
    position:"Overvej, hvordan din placering kan gøre dig tilgængelig for hele gruppen."
   },
   C:{
    pause:"Din vægt på grundighed kan understøttes af pauser, der giver deltagerne tid til at overveje information og spørgsmål.",
-   voice:"Overvej, hvordan du kan variere stemmeføring og betoning, så centrale pointer bliver tydelige uden at gå på kompromis med præcisionen.",
+   voice:"Overvej, hvordan du kan variere stemmeføring og betoning, så centrale pointer bliver tydelige.",
    body:"Vær opmærksom på, om din kropsholdning signalerer åbenhed, når du lytter til deltagernes perspektiver.",
    eye:"Overvej, hvordan du fordeler din øjenkontakt, når du både formidler information og inviterer til dialog.",
    position:"Overvej, om din placering giver deltagerne mulighed for at se dig og samtidig orientere sig mod hinanden."
   }
  };
- return map[dominant.id][area.id]||"";
+ return text[d.id][area.id];
 }
 
-function getContextNuance(area){
- const purpose=val("purpose"),expectations=val("expectations"),setup=val("setup");
- const groupSize=val("groupSize"),knowledge=val("changeKnowledge");
- const duration=val("duration"),roomSize=val("roomSize");
+function groupNuance(area){
+ const purpose=val("purpose");
+ const expect=val("expectations");
+ const size=val("groupSize");
+ const knowledge=val("changeKnowledge");
+ const setup=val("setup");
+ const room=val("roomSize");
  let notes=[];
 
  if(area.id==="pause"){
-  if(purpose.includes("perspektiver")||expectations.includes("idéer"))
-   notes.push("Da formålet er at få flere perspektiver frem, kan det være særligt relevant at give deltagerne tid til at tænke, før du går videre.");
+  if(purpose.includes("perspektiver")||expect.includes("idéer"))
+   notes.push("Da formålet er at få flere perspektiver frem, kan deltagerne have brug for tid til at tænke, før du går videre.");
   if(knowledge.includes("introduceres")||knowledge.includes("stor forskel"))
    notes.push("Hvis deltagernes forhåndsviden varierer, kan pauser give plads til at bearbejde nye informationer.");
  }
  if(area.id==="voice"){
   if(purpose.includes("fælles forståelse")||purpose.includes("konkret plan"))
-   notes.push("Når du skal skabe fælles forståelse eller formidle en plan, kan variation i tempo og betoning hjælpe med at tydeliggøre centrale pointer.");
-  if(duration.includes("halv dag")||duration.includes("hel dag"))
-   notes.push("Ved længere forløb kan det være relevant at være opmærksom på variation i stemmeføring gennem workshoppen.");
+   notes.push("Når du skal skabe fælles forståelse eller formidle en plan, kan variation i tempo og betoning tydeliggøre centrale pointer.");
+  if(val("duration").includes("halv dag")||val("duration").includes("hel dag"))
+   notes.push("Ved længere forløb kan variation i stemmeføring være relevant gennem hele workshoppen.");
  }
- if(area.id==="body"&&(expectations.includes("bidrage")||purpose.includes("perspektiver")))
+ if(area.id==="body"&&(expect.includes("bidrage")||purpose.includes("perspektiver")))
   notes.push("Når deltagerne forventes at bidrage aktivt, kan en åben kropsholdning og opmærksom lytning understøtte invitationen til dialog.");
  if(area.id==="eye"){
-  if(groupSize.includes("21")||groupSize.includes("Flere"))
-   notes.push("Ved en større deltagergruppe kan det kræve en bevidst indsats at fordele blikket, så opmærksomheden ikke samler sig om de samme få personer.");
-  if(expectations.includes("bidrage")||purpose.includes("perspektiver"))
-   notes.push("Når flere perspektiver skal frem, kan du være opmærksom på at rette blikket mod forskellige dele af gruppen, når du inviterer til bidrag.");
+  if(size.includes("8–20")||size.includes("21–30")||size.includes("Flere"))
+   notes.push("Med flere deltagere kan det kræve en bevidst indsats at fordele blikket, så opmærksomheden ikke samler sig om de samme få personer.");
+  if(expect.includes("bidrage")||purpose.includes("perspektiver"))
+   notes.push("Når flere perspektiver skal frem, kan du rette blikket mod forskellige dele af gruppen, når du inviterer til bidrag.");
  }
  if(area.id==="position"){
-  if(setup.includes("rækker")||roomSize.includes("auditorium"))
+  if(setup.includes("rækker")||room.includes("auditorium"))
    notes.push("Ved rækker eller et større lokale kan din placering have betydning for, om deltagere længere væk kan se og høre dig.");
   if(setup.includes("grupper"))
-   notes.push("Når deltagerne sidder i grupper, kan du overveje, hvordan du bevæger dig rundt uden at afbryde deres indbyrdes dialog.");
-  if(roomSize.includes("begrænset"))
-   notes.push("Hvis pladsen er begrænset, kan små justeringer af din position være mere hensigtsmæssige end større bevægelser i rummet.");
+   notes.push("Når deltagerne sidder i grupper, kan du overveje, hvordan du bevæger dig rundt uden at afbryde deres dialog.");
+  if(room.includes("begrænset"))
+   notes.push("Hvis pladsen er begrænset, kan små justeringer af din position være mere hensigtsmæssige end større bevægelser.");
  }
  return notes;
+}
+
+function getAllScores(values){
+ return areas.map(area=>({...area,score:areaScore(area,values)}));
+}
+
+/*
+ Prioriteringslogik:
+ - Områder under 2,5 vises ikke som opmærksomhedspunkter.
+ - De højeste scorer prioriteres.
+ - Der vælges som udgangspunkt højst tre områder.
+ - Hvis flere områder deler tredjepladsen, vises alle områder med den score.
+   Dermed bliver lige scorer ikke afgjort ud fra rækkefølgen i koden.
+*/
+function chooseFocusPoints(scored){
+ const eligible=scored.filter(area=>area.score>=2.5);
+ if(eligible.length===0)return [];
+
+ const sorted=[...eligible].sort((a,b)=>b.score-a.score);
+
+ if(sorted.length<=3)return sorted;
+
+ const cutoffScore=sorted[2].score;
+
+ return sorted.filter(area=>area.score>=cutoffScore);
 }
 
 function showResults(){
@@ -504,191 +668,112 @@ function showResults(){
  if(unanswered!==-1){
   alert("Husk at besvare alle 10 udsagn under Din facilitering.");
   showStep(0);
+  document.querySelector(`input[name="q${unanswered}"]`).scrollIntoView({behavior:"smooth",block:"center"});
   return;
  }
- const answers=selectedAnswers();
- const ranked=focusAreas.map(area=>({
-  ...area,score:area.questions.reduce((sum,i)=>sum+answers[i],0)/area.questions.length
- })).sort((a,b)=>b.score-a.score);
 
- const selected=ranked.slice(0,2);
- if(ranked[2]&&ranked[2].score>=3)selected.push(ranked[2]);
+ const values=answers();
+ const scored=getAllScores(values);
+ const selected=chooseFocusPoints(scored);
 
  document.getElementById("formArea").classList.add("hidden");
  document.getElementById("results").classList.remove("hidden");
 
- document.getElementById("focusResults").innerHTML=selected.map((area,i)=>{
-  let explanation=area.why;
-  const contextNotes=getContextNuance(area);
-  const discNote=getDiscAreaNuance(area);
-  if(contextNotes.length)explanation+=" "+contextNotes.join(" ");
-  if(discNote)explanation+=" "+discNote;
-  return `<div class="result-card">
-   <span class="result-label">Opmærksomhedspunkt ${i+1}</span>
-   <h3><span class="result-number">${i+1}</span>${area.title}</h3>
-   <p>${area.action}</p>
-   <p class="why"><strong>Hvorfor være opmærksom?</strong> ${explanation}</p>
-  </div>`;
- }).join("");
+ if(!selected.length){
+  document.getElementById("focusResults").innerHTML=`
+   <div class="notice">
+    Dine svar viser ikke tydelige områder, hvor du selv oplever udfordringer med din nonverbale kommunikation.
+    Brug eventuelt oversigten nedenfor til at reflektere over, om der er noget, du vil være særligt opmærksom på i den konkrete situation.
+   </div>`;
+ }else{
+  document.getElementById("focusResults").innerHTML=selected.map((area,i)=>{
+   const own=behaviorText(area,area.score);
+   const context=groupNuance(area);
+   const disc=discNuance(area);
+   let situation=context.length?context.join(" "):defaultContext(area);
+   if(disc)situation+=" "+disc;
 
- renderBehaviorSummary(ranked);
- renderBehaviorResults(answers);
- renderDiscResults();
- renderGroupResults();
- renderContextResults();
+   return `
+    <div class="result-card">
+     <span class="result-label">Opmærksomhedspunkt ${i+1}</span>
+     <h3><span class="result-number">${i+1}</span>${area.title}</h3>
+     <div class="result-subheading">Din adfærd</div>
+     <p>${own}</p>
+     <div class="result-subheading">Deltagergruppen og situationen</div>
+     <p class="why">${situation}</p>
+     <div class="result-subheading">Vær opmærksom på</div>
+     <p>${area.action}</p>
+    </div>
+   `;
+  }).join("");
+
+  if(selected.length>3){
+   document.getElementById("focusResults").insertAdjacentHTML("beforeend",`
+    <p class="small-note">Flere områder har samme prioriteringsscore. Derfor vises de alle, så værktøjet ikke udvælger nogle områder vilkårligt.</p>
+   `);
+  }
+ }
+
+ renderBehavior(scored);
+ renderContext();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function renderBehaviorSummary(ranked){
- const dominant=getDominantDisc();
- const topAreas=ranked.slice(0,2).map(x=>x.title.toLowerCase());
- let text="Dine svar giver et billede af, hvilke dele af din nonverbale kommunikation du selv oplever som mest udfordrende.";
- if(dominant)text+=" Din personlige tilgang peger især på "+dominant.name.toLowerCase()+".";
- text+=" De områder, hvor du i højere grad genkender de beskrevne udfordringer, er "+topAreas.join(" og ")+".";
- text+=" Brug opsummeringen som udgangspunkt for refleksion – ikke som en fast beskrivelse af, hvordan du altid agerer.";
- document.getElementById("behaviorSummary").innerHTML=`<div class="notice">${text}</div>`;
+function defaultContext(area){
+ const purpose=val("purpose");
+ const group=val("groupType");
+ let text="Overvej, hvordan dette område kan have betydning i den konkrete workshop.";
+ if(purpose)text+=" Formålet er "+purpose.toLowerCase()+".";
+ if(group&&!group.includes("ved ikke"))text+=" Deltagerne repræsenterer "+group.toLowerCase()+".";
+ return text;
 }
 
-/* Resultatforklaringer: Høj score betyder, at brugeren i højere grad
-   genkender den udfordring, som spørgsmålene beskriver. */
-function interpretBehavior(area,score){
- const explanations={
-  pause:[
-   "Dine svar tyder på, at du generelt giver deltagerne tid til at tænke og reagere, uden at du hurtigt udfylder stilheden.",
-   "Dine svar tyder på, at du i nogle situationer giver plads til pauser, mens du i andre hurtigt tager ordet igen.",
-   "Dine svar tyder på, at du kan have tendens til hurtigt at udfylde stilheden eller besvare dine egne spørgsmål."
-  ],
-  voice:[
-   "Dine svar tyder på, at du generelt varierer tempo og stemmeføring, når du faciliterer.",
-   "Dine svar tyder på, at du i nogle situationer varierer din stemmeføring, mens du i andre taler i et mere ensartet tempo eller toneleje.",
-   "Dine svar tyder på, at du kan have tendens til at tale i et ensartet tempo eller opleve, at din stemme bliver hurtig eller flad."
-  ],
-  body:[
-   "Dine svar tyder på, at du generelt er opmærksom på din kropsholdning og bruger gestik til at understøtte din formidling.",
-   "Dine svar tyder på, at du i nogle situationer bruger en åben kropsholdning og gestik, mens du i andre kan blive mere tilbageholdende.",
-   "Dine svar tyder på, at du kan have tendens til en mere lukket eller anspændt kropsholdning og begrænset brug af gestik."
-  ],
-  eye:[
-   "Dine svar tyder på, at du generelt fordeler din øjenkontakt mellem deltagerne.",
-   "Dine svar tyder på, at du i nogle situationer fordeler din øjenkontakt, mens du i andre primært retter blikket mod enkelte deltagere.",
-   "Dine svar tyder på, at du kan have tendens til at rette blikket mod de samme få deltagere eller have svært ved at fordele øjenkontakten."
-  ],
-  position:[
-   "Dine svar tyder på, at du generelt er opmærksom på din placering og bruger rummet aktivt under faciliteringen.",
-   "Dine svar tyder på, at du i nogle situationer bruger rummet aktivt, mens du i andre bliver stående samme sted eller bag møbler og skærme.",
-   "Dine svar tyder på, at du kan have tendens til at blive stående samme sted eller bag bordet, skærmen eller tavlen gennem faciliteringen."
-  ]
- };
-
- if(score<2.5)return explanations[area.id][0];
- if(score<4)return explanations[area.id][1];
- return explanations[area.id][2];
-}
-
-function renderBehaviorResults(answers){
- const labels={
-  pause:"Brug af pauser",
-  voice:"Variation i stemmeføring",
-  body:"Kropsholdning og gestik",
-  eye:"Fordeling af øjenkontakt",
-  position:"Brug af rummet"
- };
-
- const areas=focusAreas.map(area=>({
-  ...area,
-  score:area.questions.reduce((sum,i)=>sum+answers[i],0)/area.questions.length
- }));
-
- document.getElementById("behaviorResults").innerHTML=areas.map(area=>`
-  <div class="result-card">
-   <strong>${labels[area.id]}</strong>
-   <p class="why">${interpretBehavior(area,area.score)}</p>
-   <p class="help">Gennemsnitlig vurdering: ${area.score.toFixed(1).replace(".",",")} / 5</p>
+function renderBehavior(scored){
+ document.getElementById("behaviorResults").innerHTML=scored.map(area=>`
+  <div class="behavior-row">
+   <span>${area.title}</span>
+   <span class="score-pill">${area.score.toFixed(1).replace(".",",")} / 5</span>
   </div>
  `).join("");
 }
 
-function renderDiscResults(){
- const scores=getDiscScores();
- const any=scores.some(x=>x.score>0);
- if(!any){
-  document.getElementById("discResults").innerHTML=`<div class="notice">Du har ikke udfyldt spørgsmålene om din personlige tilgang. Du kan stadig bruge dine øvrige opmærksomhedspunkter.</div>`;
-  return;
- }
- document.getElementById("discResults").innerHTML=scores.map(item=>`
-  <div class="profile-box">
-   <strong>${item.id} · ${item.name}</strong>
-   <span>${item.score?item.profile+" Din vurdering: "+item.score+"/5.":"Ikke besvaret."}</span>
-   <div class="profile-bar"><span style="width:${item.score*20}%"></span></div>
-  </div>
- `).join("");
-}
+function renderContext(){
+ const notes=[];
 
-function renderGroupResults(){
- const items=[
-  ["Arbejdsområder",val("groupType")],
-  ["Antal deltagere",val("groupSize")],
-  ["Kendskab til hinanden",val("knowEachOther")],
-  ["Erfaring med workshops",val("workshopExperience")],
-  ["Forhåndskendskab til emnet",val("changeKnowledge")],
-  ["Deltagernes forventninger",val("expectations")]
- ];
- const content=items.filter(x=>x[1]).map(x=>`
-  <div class="result-card"><strong>${x[0]}</strong><p>${escapeHTML(x[1])}</p></div>
- `).join("");
- let advice=[];
- if(val("knowEachOther").includes("Nej")||val("knowEachOther").includes("forskellige"))
-  advice.push("Overvej en kort indledning eller aktivitet, der hjælper deltagerne med at lære hinanden og formålet at kende.");
- if(val("workshopExperience").includes("Begrænset")||val("workshopExperience").includes("forskellig"))
-  advice.push("Gør rammer, forventninger og arbejdsform tydelige, så alle kan følge med i processen.");
- if(val("changeKnowledge").includes("introduceres")||val("changeKnowledge").includes("stor forskel"))
-  advice.push("Skab en fælles forståelse af emnet, før gruppen går videre til diskussion eller problemløsning.");
- if(val("groupSize").includes("21")||val("groupSize").includes("Flere"))
-  advice.push("Overvej, hvordan du fordeler taletid og skaber plads til bidrag fra flere deltagere.");
- if(!advice.length)
-  advice.push("Brug din viden om gruppen til at tilpasse introduktion, tempo og deltagelsesformer. Undgå at antage, at alle deltagere har samme behov eller forudsætninger.");
-
- document.getElementById("groupResults").innerHTML=`
-  <div class="result-subheading">Dine oplysninger om deltagergruppen</div>
-  ${content||'<p class="help">Du har ikke angivet oplysninger om deltagergruppen.</p>'}
-  <div class="notice"><strong>Overvej i din forberedelse:</strong><ul>${advice.map(x=>`<li>${x}</li>`).join("")}</ul></div>
- `;
-}
-
-function renderContextResults(){
- const items=[
-  ["Hvor skal workshoppen foregå?",val("location")],
-  ["Hvordan vil du beskrive rummet?",val("roomSize")],
-  ["Kendskab til lokalets indretning",val("roomKnowledge")],
-  ["Forventet opstilling",val("setup")],
-  ["Mødetype",val("meetingType")],
-  ["Formål",val("purpose")],
-  ["Varighed",val("duration")]
- ];
- const content=items.filter(x=>x[1]).map(x=>`
-  <div class="result-card"><strong>${x[0]}</strong><p>${escapeHTML(x[1])}</p></div>
- `).join("");
- let advice=[];
- if(val("roomKnowledge").includes("begrænset")||val("roomKnowledge").includes("ikke"))
-  advice.push("Undersøg om muligt lokalet på forhånd, eller planlæg hvordan du kan tilpasse din placering, når du ankommer.");
  if(val("setup").includes("rækker")||val("roomSize").includes("auditorium"))
-  advice.push("Vær opmærksom på synlighed og øjenkontakt, så deltagere længere væk også har mulighed for at se og høre dig.");
+  notes.push("Vær opmærksom på synlighed og øjenkontakt, så deltagere længere væk også har mulighed for at se og høre dig.");
+
  if(val("setup").includes("grupper"))
-  advice.push("Overvej hvordan du bevæger dig mellem grupperne uden at afbryde deres samtaler unødigt.");
- if(val("purpose").includes("beslutning"))
-  advice.push("Vær tydelig i dine overgange mellem dialog, opsamling og beslutning.");
- if(!advice.length)
-  advice.push("Overvej, hvordan rummets indretning, varighed og formål påvirker dine muligheder for at bevæge dig, skabe kontakt og invitere deltagerne ind.");
+  notes.push("Overvej hvordan du bevæger dig mellem grupperne uden at afbryde deres samtaler unødigt.");
+
+ if(val("roomKnowledge").includes("begrænset")||val("roomKnowledge").includes("ikke"))
+  notes.push("Undersøg om muligt lokalet på forhånd, eller planlæg hvordan du kan tilpasse din placering, når du ankommer.");
+
+ if(val("groupSize").includes("8–20")||val("groupSize").includes("21–30")||val("groupSize").includes("Flere"))
+  notes.push("Overvej, hvordan du fordeler opmærksomhed og taletid mellem deltagerne.");
+
+ if(!notes.length)
+  notes.push("Brug din viden om rummet og gruppen til at tilpasse din placering, bevægelse og kontakt med deltagerne.");
+
+ const details=[
+  val("groupSize")?`Deltagerantal: ${val("groupSize")}`:"",
+  val("location")?`Lokation: ${val("location")}`:"",
+  val("roomSize")?`Rum: ${val("roomSize")}`:"",
+  val("setup")?`Opstilling: ${val("setup")}`:"",
+  val("purpose")?`Formål: ${val("purpose")}`:""
+ ].filter(Boolean);
 
  document.getElementById("contextResults").innerHTML=`
-  <div class="result-subheading">Dine fysiske rammer og formål</div>
-  ${content||'<p class="help">Du har ikke angivet oplysninger om rammer og formål.</p>'}
-  <div class="notice"><strong>Husk i din forberedelse:</strong><ul>${advice.map(x=>`<li>${x}</li>`).join("")}</ul></div>
- `;
+  <div class="notice">
+   ${details.map(x=>`<div>${escapeHTML(x)}</div>`).join("")}
+   <ul>${notes.map(x=>`<li>${x}</li>`).join("")}</ul>
+  </div>`;
 }
 
 function escapeHTML(str){
- return String(str).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(str).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
 function restartTool(){
