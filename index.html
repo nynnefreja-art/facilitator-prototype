@@ -246,7 +246,8 @@ li{margin:5px 0}
      <option value="">Vælg svar</option>
      <option>Jeg kender lokalet og indretningen</option>
      <option>Jeg kender lokalet, men ikke den konkrete opstilling</option>
-     <option>Jeg har kun begrænset information</option>     <option>Jeg kender ikke lokalet endnu</option>
+     <option>Jeg har kun begrænset information</option>
+     <option>Jeg kender ikke lokalet endnu</option>
     </select>
    </div>
    <div class="field">
@@ -421,7 +422,9 @@ const areas=[
   medium:"Dine svar tyder på, at du i nogle situationer bruger rummet aktivt, mens du i andre bliver stående samme sted.",
   high:"Dine svar tyder på, at du kan have tendens til at blive stående samme sted eller bag bordet, skærmen eller tavlen gennem faciliteringen."
  }
-];// Arbejdsområdernes profilretninger er forsigtige designantagelser.
+];
+
+// Arbejdsområdernes profilretninger er forsigtige designantagelser.
 // De beskriver mulige præferencer – ikke dokumenterede egenskaber
 // ved alle personer i en bestemt branche.
 const groupStyles={
@@ -515,112 +518,121 @@ function getAllScores(responses){
  return areas.map(area=>({...area,score:getAreaScore(area,responses)}));
 }
 
+/*
+ * Situationsbaserede scorer:
+ * De bygger på de konkrete oplysninger, facilitatoren selv har angivet.
+ * Arbejdsområde bruges ikke til at gætte deltagernes personlighed eller adfærd.
+ */
 function getSituationScores(){
  const scores={pause:0,voice:0,body:0,eye:0,position:0};
  const add=(area,points)=>{scores[area]+=points;};
-
- // Gruppens mulige arbejdspræferencer bruges som et forsigtigt
- // refleksionslag – ikke som en sikker beskrivelse af deltagerne.
- const weights=getGroupStyle();
- if(weights){
-  const areaWeights={
-   D:{pause:1.2,voice:0.5,body:0.7,eye:1.0,position:0.8},
-   I:{pause:0.6,voice:0.9,body:1.0,eye:1.2,position:0.8},
-   S:{pause:1.2,voice:0.8,body:0.9,eye:1.0,position:0.5},
-   C:{pause:1.1,voice:1.1,body:0.5,eye:0.8,position:0.7}
-  };
-  Object.entries(weights).forEach(([style,weight])=>{
-   Object.entries(areaWeights[style]).forEach(([area,value])=>{
-    add(area,weight*value);
-   });
-  });
- }
-
- // Konkrete oplysninger om deltagergruppen.
  const size=val("groupSize");
  const familiarity=val("knowEachOther");
  const experience=val("workshopExperience");
  const knowledge=val("changeKnowledge");
  const expectations=val("expectations");
-
- if(size.includes("8–20")){add("eye",1.4);add("position",0.6);}
- if(size.includes("21–30")){add("eye",2);add("position",1);}
- if(size.includes("Flere end 30")){add("eye",2.4);add("position",1.4);}
- if(familiarity.includes("Nej")){add("eye",1.2);add("body",0.8);}
- if(experience.includes("Begrænset")){add("pause",1.2);add("voice",0.6);add("body",0.4);}
- if(experience.includes("Meget forskellig")){add("pause",0.8);add("eye",0.8);}
- if(knowledge.includes("introduceres")){add("pause",1.2);add("voice",1.1);}
- if(knowledge.includes("stor forskel")){add("pause",1.1);add("voice",0.8);add("eye",0.5);}
- if(expectations.includes("idéer")){add("pause",1);add("eye",0.8);add("body",0.4);}
- if(expectations.includes("løse en konkret opgave")){add("position",0.9);add("body",0.6);}
- if(expectations.includes("beslutninger")){add("pause",0.8);add("eye",0.7);add("voice",0.5);}
- if(expectations.includes("information")){add("voice",1);add("eye",0.5);}
-
- // Formål og mødetype.
- const purpose=val("purpose")+" "+val("meetingType");
- if(/perspektiver|idéer|dialog|refleksion/i.test(purpose)){
-  add("pause",0.8);add("eye",0.8);add("body",0.3);
- }
- if(/beslutning|plan|handling|koordinering|problemløsning/i.test(purpose)){
-  add("pause",0.7);add("voice",0.5);add("eye",0.5);
- }
- if(/forståelse|information/i.test(purpose)){
-  add("voice",0.8);add("pause",0.5);add("eye",0.3);
- }
-
- // De fysiske rammer.
- const setup=val("setup");
  const room=val("roomSize");
- if(setup.includes("rækker")||room.includes("auditorium")){
-  add("position",1.8);add("eye",1.1);
+ const setup=val("setup");
+ const duration=val("duration");
+ const purpose=val("purpose");
+ const type=val("meetingType");
+ const group=val("groupType");
+
+ // Gruppens størrelse og kendskab til hinanden
+ if(size.includes("8–20")){add("eye",0.8);}
+ if(size.includes("21–30")){add("eye",1.3);add("position",0.6);}
+ if(size.includes("Flere end 30")){add("eye",1.6);add("position",1);}
+ if(familiarity.includes("Nej")){add("eye",0.8);add("body",0.6);}
+ if(familiarity.includes("nogle")){add("eye",0.4);}
+ if(group.includes("Tværgående")||group.includes("blandet")){
+  add("pause",0.4);add("eye",0.4);
  }
- if(setup.includes("grupper")){
-  add("position",1.2);add("body",0.7);
+
+ // Deltagernes erfaring og forhåndsviden
+ if(experience.includes("Begrænset")){
+  add("pause",1);add("voice",0.5);add("body",0.3);
  }
- if(room.includes("begrænset")){
-  add("position",1);
+ if(experience.includes("forskellig")){
+  add("pause",0.7);add("eye",0.5);
  }
- if(val("duration").includes("halv dag")||val("duration").includes("hel dag")){
-  add("voice",0.6);add("pause",0.4);
+ if(knowledge.includes("introduceres")){
+  add("pause",0.9);add("voice",0.9);
  }
+ if(knowledge.includes("stor forskel")){
+  add("pause",0.8);add("voice",0.5);add("eye",0.4);
+ }
+ if(knowledge.includes("lidt forhåndskendskab")){
+  add("voice",0.4);add("pause",0.3);
+ }
+
+ // Deltagernes forventninger og workshopformål
+ if(expectations.includes("idéer")){
+  add("pause",0.7);add("eye",0.7);add("body",0.4);
+ }
+ if(expectations.includes("konkret opgave")){
+  add("position",0.7);add("body",0.4);
+ }
+ if(expectations.includes("beslutninger")){
+  add("pause",0.5);add("voice",0.4);add("eye",0.5);
+ }
+ if(expectations.includes("information")){
+  add("voice",0.8);add("eye",0.3);
+ }
+ const purposeAndType=purpose+" "+type;
+ if(/perspektiver|idéer|dialog|refleksion/i.test(purposeAndType)){
+  add("pause",0.4);add("eye",0.4);
+ }
+ if(/beslutning|plan|handling|koordinering|problemløsning/i.test(purposeAndType)){
+  add("pause",0.3);add("voice",0.3);add("position",0.3);
+ }
+ if(/fælles forståelse|information/i.test(purposeAndType)){
+  add("voice",0.4);add("pause",0.3);
+ }
+
+ // Lokalets størrelse og deltagernes forventede placering
+ if(room.includes("begrænset")){add("position",0.8);}
+ if(room.includes("auditorium")){add("position",1.2);add("eye",0.7);}
+ if(room.includes("stort lokale")){add("position",0.6);add("eye",0.3);}
+ if(setup.includes("rækker")){add("position",1.2);add("eye",0.7);}
+ if(setup.includes("grupper")){add("position",0.9);add("body",0.4);}
+ if(setup.includes("hestesko")||setup.includes("U-form")){add("eye",0.6);}
+ if(setup.includes("mødebord")){add("eye",0.4);}
+
+ // Længere forløb stiller særlige krav til variation og pauser
+ if(duration.includes("halv dag")){add("voice",0.5);add("pause",0.3);}
+ if(duration.includes("hel dag")){add("voice",0.8);add("pause",0.5);}
 
  return scores;
 }
 
-function chooseFocusPoints(scored,responses){
- const personal=scored.filter(area=>area.score>=2.5)
-  .sort((a,b)=>b.score-a.score);
+function chooseFocusPoints(scored){
+ const eligible=scored.filter(area=>area.score>=2.5);
+ const personal=[...eligible].sort((a,b)=>b.score-a.score);
 
- // Personlige fokuspunkter prioriteres først. Hvis der er færre end tre,
- // suppleres der med fokuspunkter, som udspringer af gruppen og situationen.
- const selected=[...personal];
- if(selected.length>=3)return selected;
+ // Behold den eksisterende prioritering, hvis der er mindst tre
+ // personlige fokuspunkter. Lige scorer ved grænsen vises alle.
+ if(personal.length>=3){
+  const cutoffScore=personal[2].score;
+  return personal.filter(area=>area.score>=cutoffScore).map(area=>({...area,focusType:"personal"}));
+ }
 
+ // Hvis der er færre end tre personlige fokuspunkter, suppleres der
+ // med relevante punkter fra den konkrete workshop-situation.
+ const selected=personal.map(area=>({...area,focusType:"personal"}));
+ const remaining=3-selected.length;
+ if(remaining<=0)return selected;
  const situationScores=getSituationScores();
- const remaining=scored
-  .filter(area=>!selected.some(item=>item.id===area.id))
-  .map(area=>({...area,situationScore:situationScores[area.id]}))
-  .filter(area=>area.situationScore>0)
+ const alreadySelected=new Set(selected.map(area=>area.id));
+ const situational=scored
+  .filter(area=>!alreadySelected.has(area.id)&&situationScores[area.id]>0)
+  .map(area=>({...area,situationScore:situationScores[area.id],focusType:"situation"}))
   .sort((a,b)=>b.situationScore-a.situationScore);
 
- const slots=3-selected.length;
- if(remaining.length){
-  const cutoff=remaining[Math.min(slots,remaining.length)-1].situationScore;
-  remaining.filter(area=>area.situationScore>=cutoff)
-   .forEach(area=>selected.push(area));
- }
-
- // Hvis der ikke er valgt konkrete oplysninger, gives to generelle
- // forberedelsespunkter frem for at lade resultatet stå tomt.
- if(selected.length===0){
-  const fallback=["eye","pause"];
-  fallback.forEach(id=>{
-   const area=scored.find(item=>item.id===id);
-   if(area)selected.push({...area,situationScore:1});
-  });
- }
-
- return selected;
+ if(!situational.length)return selected;
+ const cutoffIndex=Math.min(remaining,situational.length)-1;
+ const cutoffScore=situational[cutoffIndex].situationScore;
+ const additions=situational.filter(area=>area.situationScore>=cutoffScore);
+ return [...selected,...additions];
 }
 
 function behaviorText(area,score){
@@ -679,7 +691,9 @@ function getGroupNeed(areaId,style){
   }
  };
  return needs[style]?.[areaId]||"";
-}function getPurposeNeed(areaId){
+}
+
+function getPurposeNeed(areaId){
  const purpose=val("purpose");
  const type=val("meetingType");
 
@@ -865,7 +879,9 @@ function getCombinationText(areaId,facilitatorScores,groupStylesList){
 }
 
 function getAreaRecommendation(area,responses){
- const own=behaviorText(area,area.score);
+ const own=area.focusType==="situation"
+  ? "Dine svar peger ikke på en særlig udfordring på dette område. Punktet er valgt, fordi de praktiske forhold ved workshoppen gør det relevant at være opmærksom på."
+  : behaviorText(area,area.score);
  const group=val("groupType");
  const groupStylesList=getDominantGroupStyles();
  const facilitatorScores=getStyleScores(responses);
@@ -920,7 +936,7 @@ function showResults(){
 
  const responses=getResponses();
  const scored=getAllScores(responses);
- const selected=chooseFocusPoints(scored,responses);
+ const selected=chooseFocusPoints(scored);
 
  document.getElementById("formArea").classList.add("hidden");
  document.getElementById("results").classList.remove("hidden");
@@ -936,9 +952,9 @@ function showResults(){
    const recommendation=getAreaRecommendation(area,responses);
    return `
     <div class="result-card">
-     <span class="result-label">Opmærksomhedspunkt ${i+1}</span>
+     <span class="result-label">${area.focusType==="situation"?"Situationsbaseret fokuspunkt":"Personligt opmærksomhedspunkt"}</span>
      <h3><span class="result-number">${i+1}</span>${area.title}</h3>
-     <div class="result-subheading">Din adfærd</div>
+     <div class="result-subheading">${area.focusType==="situation"?"Udgangspunkt":"Din adfærd"}</div>
      <p>${recommendation.own}</p>
      <div class="result-subheading">Deltagergruppen og situationen</div>
      <p class="why">${recommendation.contextText}</p>
